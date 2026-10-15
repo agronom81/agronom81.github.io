@@ -1,0 +1,83 @@
+<div class="image-magnifier" data-image-magnifier-lens hidden aria-hidden="true"></div>
+
+<script>
+	const lens = document.querySelector<HTMLElement>('[data-image-magnifier-lens]');
+	const hoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+	if (lens) {
+		const zoom = 2;
+		const enlarged = new Image();
+		enlarged.alt = '';
+		enlarged.draggable = false;
+		lens.append(enlarged);
+
+		let source: HTMLImageElement | null = null;
+		let pointer = { x: 0, y: 0 };
+		let frame = 0;
+
+		const hideLens = () => {
+			lens.hidden = true;
+			source = null;
+			cancelAnimationFrame(frame);
+			frame = 0;
+		};
+
+		const renderLens = () => {
+			if (!source) return;
+
+			const bounds = source.getBoundingClientRect();
+			const style = getComputedStyle(source);
+			const matrix = new DOMMatrix(style.transform === 'none' ? undefined : style.transform);
+			const width = parseFloat(style.width);
+			const height = parseFloat(style.height);
+			const radius = lens.offsetWidth / 2;
+
+			lens.style.left = `${pointer.x}px`;
+			lens.style.top = `${pointer.y}px`;
+			enlarged.style.width = `${width}px`;
+			enlarged.style.height = `${height}px`;
+			enlarged.style.objectFit = style.objectFit;
+			enlarged.style.objectPosition = style.objectPosition;
+			enlarged.style.left = `${radius + zoom * (bounds.left + bounds.width / 2 - pointer.x) - width / 2}px`;
+			enlarged.style.top = `${radius + zoom * (bounds.top + bounds.height / 2 - pointer.y) - height / 2}px`;
+			// Preserve the screenshot's current rotation, including its hover transition.
+			enlarged.style.transform = `matrix(${matrix.a * zoom}, ${matrix.b * zoom}, ${matrix.c * zoom}, ${matrix.d * zoom}, 0, 0)`;
+			frame = requestAnimationFrame(renderLens);
+		};
+
+		for (const image of document.querySelectorAll<HTMLImageElement>('[data-image-magnifier] > img')) {
+			const showLens = (event: PointerEvent) => {
+				if (!hoverPointer.matches || event.pointerType === 'touch' || !image.complete || !image.naturalWidth) {
+					hideLens();
+					return;
+				}
+
+				pointer = { x: event.clientX, y: event.clientY };
+				if (source !== image) {
+					source = image;
+					enlarged.src = image.currentSrc || image.src;
+				}
+				lens.hidden = false;
+				if (!frame) renderLens();
+			};
+
+			image.addEventListener('pointerenter', showLens);
+			image.addEventListener('pointermove', showLens);
+			image.addEventListener('pointerleave', hideLens);
+			image.addEventListener('pointercancel', hideLens);
+		}
+
+		window.addEventListener('scroll', hideLens, { capture: true, passive: true });
+		window.addEventListener('resize', hideLens);
+		window.addEventListener('blur', hideLens);
+		hoverPointer.addEventListener('change', hideLens);
+	}
+</script>
+
+<style>
+	.image-magnifier { position: fixed; z-index: 20; width: 160px; height: 160px; overflow: hidden; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 8px 28px rgba(0,0,0,.35); transform: translate(-50%, -50%); pointer-events: none; }
+	.image-magnifier :global(img) { position: absolute; display: block; max-width: none; transform-origin: center; user-select: none; }
+	@media (hover: none), (pointer: coarse) {
+		.image-magnifier { display: none; }
+	}
+</style>

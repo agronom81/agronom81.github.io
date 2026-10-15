@@ -1,4 +1,6 @@
 ---
+import CursorLens from '../components/CursorLens.astro';
+
 interface Props {
 	 title: string;
 	 description: string;
@@ -51,6 +53,7 @@ const year = new Date().getFullYear();
 				<span>© {year} Petrenko Dev</span>
 			</div>
 		</footer>
+		<CursorLens />
 	</body>
 </html>
 

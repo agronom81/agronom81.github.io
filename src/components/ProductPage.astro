@@ -1,5 +1,6 @@
 ---
 import PhonePlaceholder from './PhonePlaceholder.astro';
+import ImageMagnifier from './ImageMagnifier.astro';
 
 interface Props {
 	 app: 'medicine' | 'dish';
@@ -25,15 +26,17 @@ const features = isMedicine ? [
 ---
 
 <section class={`product-hero ${app}`}>
-	<div class="product-hero-copy"><a class="back-link" href="/">← Back to all apps</a><span class="tech-badge">Built with {isMedicine ? 'React Native' : 'Flutter'}</span><h1>{title}</h1><p class="tagline">{description}</p><p class="body-copy">{body}</p><a class="button" href={storeUrl} target="_blank" rel="noopener noreferrer">Get the app <span>↗</span></a></div>
+	<div class="product-hero-copy"><a class="back-link" href="/">← Back to all apps</a><span class="tech-badge">Built with {isMedicine ? 'React Native' : 'Flutter'}</span><h1 data-cursor-lens>{title}</h1><p class="tagline">{description}</p><p class="body-copy">{body}</p><a class="button" href={storeUrl} target="_blank" rel="noopener noreferrer">Get the app <span>↗</span></a></div>
 	<div class="hero-art"><img class="hero-preview" src={isMedicine ? '/images/mr/app-1.webp' : '/images/dl/app-1.webp'} alt={`${title} app screen`} loading="lazy" /></div>
 </section>
 
-<section class="screens-section" id="screenshots" aria-labelledby="screens-title"><div class="section-heading"><span class="eyebrow">A closer look</span><h2 id="screens-title">Simple by design.</h2></div><div class="screens-row"><div class="screen-tile">{isMedicine ? <img class="screen-preview" src="/images/mr/app-2.webp" alt="Medicine Reminder reminder screen" loading="lazy" /> : <img class="screen-preview" src="/images/dl/app-2.webp" alt="Dish Log dish details" loading="lazy" />}</div><div class="screen-tile offset">{isMedicine ? <img class="screen-preview" src="/images/mr/app-3.webp" alt="Medicine Reminder medication schedule" loading="lazy" /> : <img class="screen-preview" src="/images/dl/app-3.webp" alt="Dish Log cooking history" loading="lazy" />}</div><div class="screen-tile">{isMedicine ? <img class="screen-preview" src="/images/mr/app-4.webp" alt="Medicine Reminder daily overview" loading="lazy" /> : <img class="screen-preview" src="/images/dl/app-4.webp" alt="Dish Log add a dish" loading="lazy" />}</div></div></section>
+<section class="screens-section" id="screenshots" aria-labelledby="screens-title"><div class="section-heading"><span class="eyebrow">A closer look</span><h2 id="screens-title" data-cursor-lens>Simple by design.</h2></div><div class="screens-row"><div class="screen-tile" data-image-magnifier>{isMedicine ? <img class="screen-preview" src="/images/mr/app-2.webp" alt="Medicine Reminder reminder screen" loading="lazy" /> : <img class="screen-preview" src="/images/dl/app-2.webp" alt="Dish Log dish details" loading="lazy" />}</div><div class="screen-tile offset" data-image-magnifier>{isMedicine ? <img class="screen-preview" src="/images/mr/app-3.webp" alt="Medicine Reminder medication schedule" loading="lazy" /> : <img class="screen-preview" src="/images/dl/app-3.webp" alt="Dish Log cooking history" loading="lazy" />}</div><div class="screen-tile" data-image-magnifier>{isMedicine ? <img class="screen-preview" src="/images/mr/app-4.webp" alt="Medicine Reminder daily overview" loading="lazy" /> : <img class="screen-preview" src="/images/dl/app-4.webp" alt="Dish Log add a dish" loading="lazy" />}</div></div></section>
 
-<section class="features-section" aria-labelledby="features-title"><span class="eyebrow">What matters</span><h2 id="features-title">The useful part,<br /><em>kept close.</em></h2><div class="feature-list">{features.map(([feature, copy], index) => <article><span>0{index + 1}</span><div><h3>{feature}</h3><p>{copy}</p></div></article>)}</div></section>
+<section class="features-section" aria-labelledby="features-title"><span class="eyebrow">What matters</span><h2 id="features-title" data-cursor-lens>The useful part,<br /><em>kept close.</em></h2><div class="feature-list">{features.map(([feature, copy], index) => <article><span>0{index + 1}</span><div><h3>{feature}</h3><p>{copy}</p></div></article>)}</div></section>
 
 <section class="next-app"><span class="eyebrow">Explore another app</span><a href={isMedicine ? '/dish-log' : '/medicine-reminder'}><span><strong>{isMedicine ? 'Dish Log' : 'Medicine Reminder'}</strong><small>Built with {isMedicine ? 'Flutter' : 'React Native'}</small></span><b>→</b></a></section>
+
+<ImageMagnifier />
 
 <style>
 	.product-hero, .screens-section, .features-section, .next-app { width: min(calc(100% - 48px), 1000px); margin-inline: auto; }
