@@ -44,8 +44,12 @@
 		.card-art { min-width: 120px; }
 	}
 	@media (min-width: 1201px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-		.app-card { transition: flex-grow .55s cubic-bezier(.2,.75,.25,1), border-color .25s ease, transform .25s ease; }
-		.app-card:is(:hover, :focus-visible) { flex-grow: 1.9; }
+		/* Animate between valid widths so the minimum cannot cut the motion short. */
+		.app-card { flex: 0 0 calc((100% - 10px) / 2); transition: flex-basis .7s cubic-bezier(.4,0,.2,1), border-color .25s ease, transform .25s ease; }
+		.app-grid:has(.app-card:hover) .app-card,
+		.app-grid:not(:has(.app-card:hover)):has(.app-card:focus-visible) .app-card { flex-basis: 500px; }
+		.app-grid .app-card:hover,
+		.app-grid:not(:has(.app-card:hover)) .app-card:focus-visible { flex-basis: calc(100% - 510px); }
 	}
 	@media (max-width: 800px) { .section-intro { grid-template-columns: 1fr 1fr; } .section-intro p { grid-column: 2; } .app-grid { min-height: 400px; } .app-card { padding: 30px; } }
 	@media (max-width: 1200px) { .app-card { flex-direction: column; gap: 24px; } .card-copy { flex: 1; } .card-copy h3 { margin-top: 26px; } .view-link { margin-top: 24px; } .card-art { flex: none; } }
