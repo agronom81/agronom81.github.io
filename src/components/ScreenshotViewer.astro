@@ -1,0 +1,42 @@
+<dialog class="screenshot-viewer" aria-labelledby="screenshot-caption" data-screenshot-viewer>
+	<div class="viewer-toolbar">
+		<p id="screenshot-caption"></p>
+		<form method="dialog"><button autofocus type="submit">Close <span aria-hidden="true">×</span></button></form>
+	</div>
+	<img class="full-screenshot" alt="" />
+</dialog>
+
+<script>
+	const viewer = document.querySelector<HTMLDialogElement>('[data-screenshot-viewer]');
+	const preview = viewer?.querySelector<HTMLImageElement>('.full-screenshot');
+	const caption = viewer?.querySelector<HTMLElement>('#screenshot-caption');
+
+	if (viewer && preview && caption && typeof viewer.showModal === 'function') {
+		for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-screenshot]')) {
+			link.setAttribute('aria-haspopup', 'dialog');
+			link.addEventListener('click', (event) => {
+				if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+				event.preventDefault();
+				const image = link.querySelector('img');
+				preview.src = link.href;
+				preview.alt = image?.alt || 'App screenshot';
+				caption.textContent = preview.alt;
+				viewer.showModal();
+			});
+		}
+		viewer.addEventListener('click', (event) => {
+			if (event.target === viewer) viewer.close();
+		});
+	}
+</script>
+
+<style>
+	.screenshot-viewer { width: min(900px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 16px; border: 1px solid var(--border); border-radius: 16px; color: var(--text); background: var(--surface); }
+	.screenshot-viewer::backdrop { background: rgba(0, 0, 0, .85); }
+	.viewer-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+	.viewer-toolbar p { margin: 0; font-size: .875rem; line-height: 1.5; }
+	.viewer-toolbar button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 88px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft); color: var(--text); font: inherit; cursor: pointer; }
+	.viewer-toolbar button:hover { border-color: var(--accent); }
+	.full-screenshot { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 140px); margin-inline: auto; object-fit: contain; }
+	:global(html:has(.screenshot-viewer[open])) { overflow: hidden; }
+</style>

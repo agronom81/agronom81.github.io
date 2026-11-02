@@ -29,6 +29,7 @@ const year = new Date().getFullYear();
 		<title>{title}</title>
 	</head>
 	<body>
+		<a class="skip-link" href="#main-content">Skip to content</a>
 		<div class="ambient ambient-one"></div>
 		<div class="ambient ambient-two"></div>
 		<header class="site-header">
@@ -41,7 +42,7 @@ const year = new Date().getFullYear();
 				<a href="/#support">Support</a>
 			</nav>
 		</header>
-		<main><slot /></main>
+		<main id="main-content" tabindex="-1"><slot /></main>
 		<footer class="site-footer">
 			<div>
 				<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">pd</span><span>Petrenko Dev</span></a>
@@ -62,6 +63,7 @@ const year = new Date().getFullYear();
 
 	:root {
 		--background: #090b10;
+		--accent: var(--react);
 		--surface: #11151d;
 		--surface-soft: #171c25;
 		--text: #f4f7fb;
@@ -72,6 +74,10 @@ const year = new Date().getFullYear();
 		--max-width: 1180px;
 	}
 
+	html[data-accent="flutter"] { --accent: var(--flutter); }
+	.skip-link { position: absolute; top: 12px; left: 16px; z-index: 30; padding: 12px 16px; background: var(--text); color: var(--background); transform: translateY(-180%); }
+	.skip-link:focus { transform: none; }
+	nav a, .footer-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
 	* { box-sizing: border-box; }
 	html { scroll-behavior: smooth; }
 	body { margin: 0; min-width: 320px; background: var(--background); color: var(--text); font-family: 'Manrope', system-ui, sans-serif; }
@@ -91,7 +97,7 @@ const year = new Date().getFullYear();
 	.site-footer { align-items: flex-end; padding: 70px 0 38px; border-top: 1px solid var(--border); color: var(--muted); font-size: .76rem; }
 	.site-footer p { margin: 14px 0 0; }
 	.footer-links { display: flex; align-items: center; gap: 22px; }
-	@media (max-width: 620px) { .site-header, .site-footer { width: min(calc(100% - 32px), var(--max-width)); } .site-header { height: 72px; } .site-footer { display: block; padding-top: 48px; } .footer-links { flex-wrap: wrap; margin-top: 22px; gap: 12px 18px; } }
+	@media (max-width: 620px) { .site-header, .site-footer { width: min(calc(100% - 32px), var(--max-width)); } .site-header { height: 72px; } nav { gap: 12px; } nav a { padding-inline: 4px; } .site-footer { display: block; padding-top: 48px; } .footer-links { flex-wrap: wrap; margin-top: 22px; gap: 12px 18px; } }
 	@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 	:focus-visible { outline: 2px solid var(--react); outline-offset: 4px; }
 </style>
