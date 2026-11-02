@@ -36,6 +36,17 @@
 	.app-preview { display: block; width: 170px; height: 310px; max-width: 100%; object-fit: contain; transform: none; transition: transform .5s cubic-bezier(.2,.75,.25,1); }
 	.app-card:hover .card-art { opacity: 1; }
 	.app-card:hover .app-preview { transform: translateY(-4px); }
+	@media (min-width: 1201px) {
+		/* Reserve room for both the title and preview in the compressed card. */
+		.app-card { min-width: 500px; gap: 20px; }
+		.card-copy { min-width: 250px; }
+		.card-copy h3 { font-size: 3rem; }
+		.card-art { min-width: 120px; }
+	}
+	@media (min-width: 1201px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.app-card { transition: flex-grow .55s cubic-bezier(.2,.75,.25,1), border-color .25s ease, transform .25s ease; }
+		.app-card:is(:hover, :focus-visible) { flex-grow: 1.9; }
+	}
 	@media (max-width: 800px) { .section-intro { grid-template-columns: 1fr 1fr; } .section-intro p { grid-column: 2; } .app-grid { min-height: 400px; } .app-card { padding: 30px; } }
 	@media (max-width: 1200px) { .app-card { flex-direction: column; gap: 24px; } .card-copy { flex: 1; } .card-copy h3 { margin-top: 26px; } .view-link { margin-top: 24px; } .card-art { flex: none; } }
 	@media (max-width: 620px) { .showcase-wrap { width: min(calc(100% - 32px), var(--max-width)); padding-top: 105px; } .section-intro { display: block; } .section-intro h2 { margin: 20px 0 15px; } .section-intro p { max-width: 230px; } .app-grid { display: block; } .app-card { min-height: 360px; margin-bottom: 10px; padding: 28px; } .card-copy h3 { margin-top: 42px; } }
