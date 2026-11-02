@@ -13,45 +13,29 @@
 </section>
 
 <style>
-	.showcase-wrap { width: min(calc(100% - 48px), var(--max-width)); margin: 0 auto; padding: 90px 0; }
+	.showcase-wrap { width: min(calc(100% - 48px), var(--max-width)); margin: 0 auto; padding: 145px 0 35px; }
 	.section-intro { display: grid; grid-template-columns: 1fr 1.5fr 1fr; align-items: end; gap: 25px; margin-bottom: 45px; }
 	.eyebrow, .tech-badge { color: var(--react); font: 500 .68rem 'DM Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
-	.section-intro h2 { margin: 0; font-size: clamp(2.7rem, 5vw, 5rem); line-height: .95; letter-spacing: -.055em; }
+	.section-intro h2 { margin: 0; font-size: clamp(2.7rem, 5vw, 5rem); line-height: .95; letter-spacing: -.08em; }
 	.section-intro h2 em { color: var(--muted); font-style: normal; }
-	.section-intro p { margin: 0 0 5px; color: var(--muted); font-size: .9375rem; line-height: 1.6; }
+	.section-intro p { margin: 0 0 5px; color: var(--muted); font-size: .85rem; line-height: 1.6; }
 	.app-grid { display: flex; gap: 10px; min-height: 470px; }
-	.app-card { position: relative; display: flex; flex: 1 1 0; min-width: 0; overflow: hidden; padding: 42px; border: 1px solid rgba(255,255,255,.12); border-radius: 26px; transition: border-color .25s ease, transform .25s ease; }
-	.app-card:hover, .app-card:focus-visible { border-color: rgba(255,255,255,.3); }
+	.app-card { position: relative; display: flex; flex: 1 1 0; min-width: 0; overflow: hidden; padding: 42px; border: 1px solid rgba(255,255,255,.12); border-radius: 26px; transition: flex-grow .55s cubic-bezier(.2,.75,.25,1), border-color .4s ease, transform .4s ease; }
+	.app-card:hover { flex-grow: 1.9; border-color: rgba(255,255,255,.3); }
 	.app-card.medicine { background: radial-gradient(circle at 78% 24%, rgba(97,218,251,.22), transparent 32%), linear-gradient(135deg, #111923, #101319); }
 	.app-card.dish { background: radial-gradient(circle at 78% 24%, rgba(19,185,253,.2), transparent 32%), linear-gradient(135deg, #121a23, #11151b); }
-	.card-copy { position: relative; z-index: 1; display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; }
+	.card-copy { position: relative; z-index: 1; display: flex; flex: 1; min-width: 185px; flex-direction: column; align-items: flex-start; }
 	.dish .tech-badge { color: var(--flutter); }
-	.card-copy h3 { margin: 50px 0 18px; font-size: clamp(2rem, 4vw, 4.3rem); line-height: .91; letter-spacing: -.05em; }
-	.card-copy p { max-width: 190px; margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
+	.card-copy h3 { margin: 50px 0 18px; font-size: clamp(2rem, 4vw, 4.3rem); line-height: .91; letter-spacing: -.09em; }
+	.card-copy p { max-width: 190px; margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.55; }
 	.view-link { margin-top: auto; color: var(--text); font-size: .78rem; }
 	.view-link b { display: inline-block; margin-left: 8px; color: var(--react); font-size: 1.1rem; transition: transform .3s ease; }
 	.dish .view-link b { color: var(--flutter); }
 	.app-card:hover .view-link b { transform: translateX(5px); }
-	.card-art { display: grid; flex: 0 1 170px; min-width: 0; place-items: center; opacity: .85; transition: transform .5s ease, opacity .5s ease; }
-	.app-preview { display: block; width: 170px; height: 310px; max-width: 100%; object-fit: contain; transform: none; transition: transform .5s cubic-bezier(.2,.75,.25,1); }
-	.app-card:hover .card-art { opacity: 1; }
-	.app-card:hover .app-preview { transform: translateY(-4px); }
-	@media (min-width: 1201px) {
-		/* Reserve room for both the title and preview in the compressed card. */
-		.app-card { min-width: 500px; gap: 20px; }
-		.card-copy { min-width: 250px; }
-		.card-copy h3 { font-size: 3rem; }
-		.card-art { min-width: 120px; }
-	}
-	@media (min-width: 1201px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-		/* Animate between valid widths so the minimum cannot cut the motion short. */
-		.app-card { flex: 0 0 calc((100% - 10px) / 2); transition: flex-basis .7s cubic-bezier(.4,0,.2,1), border-color .25s ease, transform .25s ease; }
-		.app-grid:has(.app-card:hover) .app-card,
-		.app-grid:not(:has(.app-card:hover)):has(.app-card:focus-visible) .app-card { flex-basis: 500px; }
-		.app-grid .app-card:hover,
-		.app-grid:not(:has(.app-card:hover)) .app-card:focus-visible { flex-basis: calc(100% - 510px); }
-	}
+	.card-art { display: grid; flex: 1; min-width: 100px; place-items: center; opacity: .85; transition: transform .5s ease, opacity .5s ease; }
+	.app-preview { display: block; width: 148px; height: 270px; max-width: 100%; object-fit: contain; transform: rotate(7deg) scale(.86); transition: transform .5s cubic-bezier(.2,.75,.25,1); }
+	.app-card:hover .card-art { opacity: 1; transform: scale(1.08); }
+	.app-card:hover .app-preview { transform: rotate(0deg) translateY(-8px) scale(.86); }
 	@media (max-width: 800px) { .section-intro { grid-template-columns: 1fr 1fr; } .section-intro p { grid-column: 2; } .app-grid { min-height: 400px; } .app-card { padding: 30px; } }
-	@media (max-width: 1200px) { .app-card { flex-direction: column; gap: 24px; } .card-copy { flex: 1; } .card-copy h3 { margin-top: 26px; } .view-link { margin-top: 24px; } .card-art { flex: none; } }
-	@media (max-width: 620px) { .showcase-wrap { width: min(calc(100% - 32px), var(--max-width)); padding-top: 105px; } .section-intro { display: block; } .section-intro h2 { margin: 20px 0 15px; } .section-intro p { max-width: 230px; } .app-grid { display: block; } .app-card { min-height: 360px; margin-bottom: 10px; padding: 28px; } .card-copy h3 { margin-top: 42px; } }
+	@media (max-width: 620px) { .showcase-wrap { width: min(calc(100% - 32px), var(--max-width)); padding-top: 105px; } .section-intro { display: block; } .section-intro h2 { margin: 20px 0 15px; } .section-intro p { max-width: 230px; } .app-grid { display: block; } .app-card { min-height: 360px; margin-bottom: 10px; padding: 28px; } .app-card:hover { flex-grow: 1; } .card-copy h3 { margin-top: 42px; } }
 </style>
