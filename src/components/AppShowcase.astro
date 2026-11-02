@@ -1,5 +1,5 @@
 <section class="showcase-wrap" id="apps" aria-labelledby="apps-title">
-	<div class="section-intro"><span class="eyebrow">Selected work</span><h2 id="apps-title" data-cursor-lens>Tools that fit<br /><em>real life.</em></h2><p>Two small apps, each built around one useful idea.</p></div>
+	<div class="section-intro"><span class="eyebrow">Selected work</span><h2 id="apps-title" data-cursor-lens>Tools that fit<br /><em>real life.</em></h2><p>Small apps and digital products, each built around one useful idea.</p></div>
 	<div class="app-grid">
 		<a class="app-card medicine" href="/medicine-reminder">
 			<div class="card-copy"><span class="tech-badge">React Native</span><h3 data-cursor-lens>Medicine<br />Reminder</h3><p>Medication reminders made simple.</p><span class="view-link">View app <b>→</b></span></div>
@@ -10,6 +10,27 @@
 			<div class="card-art"><img class="app-preview" src="/images/dl/app-1.webp" alt="Dish Log app screen" loading="lazy" /></div>
 		</a>
 	</div>
+	<a class="app-card shop" href="https://pavlostudioua.etsy.com" target="_blank" rel="noopener noreferrer">
+		<div class="card-copy">
+			<span class="tech-badge">Digital products</span>
+			<h3 data-cursor-lens>Pavlo Studio UA</h3>
+			<p>Printable planners, spreadsheet templates, and practical digital tools designed to make everyday life easier.</p>
+			<span class="view-link">Explore shop <b aria-hidden="true">↗</b><span class="sr-only"> (opens in a new tab)</span></span>
+		</div>
+		<div class="shop-art" aria-hidden="true">
+			<div class="planner-preview">
+				<span class="preview-label">Weekly planner</span>
+				<div class="planner-heading">A little more clarity.</div>
+				<div class="planner-days">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => <span>{day}</span>)}</div>
+				<div class="planner-notes"><span>Notes & ideas</span><i></i><i></i><i></i></div>
+			</div>
+			<div class="sheet-preview">
+				<div class="sheet-toolbar"><span class="sheet-icon">▦</span><span>Everyday organization</span><span class="sheet-dots">•••</span></div>
+				<div class="sheet-columns"><span></span><span>A</span><span>B</span><span>C</span><span>D</span></div>
+				<div class="sheet-grid">{Array.from({ length: 5 }, (_, row) => <div><span>{row + 1}</span>{Array.from({ length: 4 }, () => <i></i>)}</div>)}</div>
+			</div>
+		</div>
+	</a>
 </section>
 
 <style>
@@ -36,6 +57,34 @@
 	.app-preview { display: block; width: 166px; height: 303px; max-width: 100%; object-fit: contain; transform: rotate(7deg) scale(.86); transition: transform .5s cubic-bezier(.2,.75,.25,1); }
 	.app-card:hover .card-art { opacity: 1; transform: scale(1.08); }
 	.app-card:hover .app-preview { transform: rotate(0deg) translateY(-8px) scale(.86); }
+	.shop { align-items: center; gap: 32px; min-height: 320px; margin-top: 10px; background: radial-gradient(ellipse at 80% 55%, rgba(97,218,251,.12), transparent 55%), linear-gradient(135deg, var(--surface), var(--background)); }
+	.shop:hover, .shop:focus-visible { border-color: rgba(97,218,251,.45); }
+	.shop .card-copy { min-width: 0; }
+	.shop .card-copy h3 { margin: 28px 0 18px; font-size: clamp(2rem, 3.5vw, 3.4rem); letter-spacing: -.065em; line-height: 1.05; }
+	.shop .card-copy p { max-width: 380px; }
+	.shop .view-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 22px; }
+	.shop:focus-visible .view-link b { transform: translateX(5px); }
+	.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	.shop-art { position: relative; flex: 1; min-width: 0; max-width: 470px; height: 250px; pointer-events: none; transition: transform .5s ease; }
+	.shop:hover .shop-art { transform: translateY(-4px); }
+	.planner-preview { position: absolute; top: 0; left: 5%; width: 56%; height: 232px; padding: 20px; border: 1px solid rgba(97,218,251,.2); border-radius: 12px; background: #dfe9eb; color: #243b44; box-shadow: 0 16px 40px rgba(0,0,0,.25); transform: rotate(-8deg); }
+	.preview-label { font: 500 .55rem 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+	.planner-heading { margin: 10px 0 16px; font-size: .9rem; font-weight: 800; letter-spacing: -.04em; }
+	.planner-days { display: grid; grid-template-columns: repeat(7, 1fr); height: 65px; border: 1px solid rgba(36,59,68,.18); border-radius: 3px; }
+	.planner-days span { padding-top: 6px; border-right: 1px solid rgba(36,59,68,.12); text-align: center; font: .4rem 'DM Mono', monospace; }
+	.planner-days span:last-child { border: 0; }
+	.planner-notes { margin-top: 14px; font: .48rem 'DM Mono', monospace; }
+	.planner-notes i { display: block; height: 13px; border-bottom: 1px solid rgba(36,59,68,.15); }
+	.sheet-preview { position: absolute; right: 0; bottom: 0; width: 65%; overflow: hidden; border: 1px solid rgba(97,218,251,.3); border-radius: 10px; background: var(--surface); box-shadow: 0 16px 40px rgba(0,0,0,.35); transform: rotate(5deg); }
+	.sheet-toolbar { display: flex; align-items: center; gap: 8px; padding: 12px; color: var(--text); font-size: .55rem; }
+	.sheet-icon { color: var(--react); font-size: 1rem; }
+	.sheet-dots { margin-left: auto; color: var(--muted); letter-spacing: 2px; }
+	.sheet-columns, .sheet-grid > div { display: grid; grid-template-columns: 24px repeat(4, 1fr); }
+	.sheet-columns span, .sheet-grid span, .sheet-grid i { height: 23px; border-top: 1px solid var(--border); border-right: 1px solid var(--border); }
+	.sheet-columns span, .sheet-grid span { display: grid; place-items: center; color: var(--muted); background: var(--surface-soft); font: .45rem 'DM Mono', monospace; }
+	.sheet-grid > div:first-child i { background: rgba(97,218,251,.17); }
+	.sheet-grid > div:nth-child(3) i:nth-child(3), .sheet-grid > div:nth-child(4) i:nth-child(4) { background: rgba(97,218,251,.08); }
 	@media (max-width: 800px) { .section-intro { grid-template-columns: 1fr 1fr; } .section-intro p { grid-column: 2; } .app-grid { min-height: 400px; } .app-card { padding: 30px; } }
 	@media (max-width: 620px) { .showcase-wrap { width: min(calc(100% - 32px), var(--max-width)); padding-top: 105px; } .section-intro { display: block; } .section-intro h2 { margin: 20px 0 15px; } .section-intro p { max-width: 230px; } .app-grid { display: block; } .app-card { min-height: 360px; margin-bottom: 10px; padding: 28px; } .app-card:hover { flex-grow: 1; } .card-copy h3 { margin-top: 42px; } }
+	@media (max-width: 620px) { .shop { flex-direction: column; align-items: stretch; gap: 30px; margin-top: 0; } .shop .card-copy h3 { margin-top: 24px; } .shop-art { flex: none; width: 100%; max-width: 380px; height: 245px; align-self: center; } .planner-preview { left: 4%; } }
 </style>
