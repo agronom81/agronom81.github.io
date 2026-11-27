@@ -31,22 +31,22 @@ const features = isMedicine ? [
 </section>
 
 <section class="screens-section" id="screenshots" aria-labelledby="screens-title">
-	<div class="section-heading"><span class="eyebrow">A closer look</span><h2 id="screens-title" data-cursor-lens>Simple by design.</h2></div>
-	<p class="screens-hint">Select a screenshot to view it full size.</p>
+	<div class="section-heading" data-reveal><span class="eyebrow">A closer look</span><h2 id="screens-title" data-cursor-lens>Simple by design.</h2></div>
+	<p class="screens-hint" data-reveal>Select a screenshot to view it full size.</p>
 	<div class="screens-row">
 		{[2, 3, 4].map((number, index) => {
 			const labels = isMedicine
 				? ['Medicine Reminder reminder screen', 'Medicine Reminder medication schedule', 'Medicine Reminder daily overview']
 				: ['Dish Log dish details', 'Dish Log cooking history', 'Dish Log add a dish'];
 			const src = `/images/${isMedicine ? 'mr' : 'dl'}/app-${number}.webp`;
-			return <a class="screen-tile" href={src} data-screenshot data-image-magnifier aria-label={`View full-size: ${labels[index]}`}><img class="screen-preview" src={src} alt={labels[index]} loading="lazy" /></a>;
+			return <a class="screen-tile" data-reveal href={src} data-screenshot data-image-magnifier aria-label={`View full-size: ${labels[index]}`}><img class="screen-preview" src={src} alt={labels[index]} loading="lazy" /></a>;
 		})}
 	</div>
 </section>
 
-<section class="features-section" aria-labelledby="features-title"><div class="features-heading"><span class="eyebrow">What matters</span><h2 id="features-title" data-cursor-lens>The useful part,<br /><em>kept close.</em></h2></div><div class="feature-list">{features.map(([feature, copy], index) => <article><span>0{index + 1}</span><div><h3>{feature}</h3><p>{copy}</p></div></article>)}</div></section>
+<section class="features-section" aria-labelledby="features-title"><div class="features-heading" data-reveal><span class="eyebrow">What matters</span><h2 id="features-title" data-cursor-lens>The useful part,<br /><em>kept close.</em></h2></div><div class="feature-list">{features.map(([feature, copy], index) => <article data-reveal><span>0{index + 1}</span><div><h3>{feature}</h3><p>{copy}</p></div></article>)}</div></section>
 
-<section class="next-app"><span class="eyebrow">Explore another app</span><a href={isMedicine ? '/dish-log' : '/medicine-reminder'}><span><strong>{isMedicine ? 'Dish Log' : 'Medicine Reminder'}</strong><small>Built with {isMedicine ? 'Flutter' : 'React Native'}</small></span><b>→</b></a></section>
+<section class="next-app" data-reveal><span class="eyebrow">Explore another app</span><a href={isMedicine ? '/dish-log' : '/medicine-reminder'}><span><strong>{isMedicine ? 'Dish Log' : 'Medicine Reminder'}</strong><small>Built with {isMedicine ? 'Flutter' : 'React Native'}</small></span><b>→</b></a></section>
 
 <ImageMagnifier />
 <ScreenshotViewer />
