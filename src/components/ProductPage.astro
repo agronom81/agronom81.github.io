@@ -25,7 +25,7 @@ const features = isMedicine ? [
 ];
 ---
 
-<section class={`product-hero ${app}`}>
+<section class="product-hero">
 	<div class="product-hero-copy"><a class="back-link" href="/">← Back to all apps</a><span class="tech-badge">Built with {isMedicine ? 'React Native' : 'Flutter'}</span><h1 data-cursor-lens>{title}</h1><p class="tagline">{description}</p><p class="body-copy">{body}</p><a class="button" href={storeUrl} target="_blank" rel="noopener noreferrer">Get it on Google Play <span aria-hidden="true">↗</span></a></div>
 	<div class="hero-art"><img class="hero-preview" src={isMedicine ? '/images/mr/app-1.webp' : '/images/dl/app-1.webp'} alt={`${title} app screen`} loading="eager" /></div>
 </section>
@@ -55,26 +55,26 @@ const features = isMedicine ? [
 	.product-hero, .screens-section, .features-section, .next-app { width: min(calc(100% - 48px), 1000px); margin-inline: auto; }
 	.product-hero { display: grid; grid-template-columns: 1.15fr .85fr; min-height: 670px; align-items: center; gap: 30px; padding: 85px 0 110px; }
 	.product-hero-copy { animation: rise .7s both ease-out; }
-	.back-link { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-bottom: 40px; color: var(--muted); font: .7rem 'DM Mono', monospace; transition: color .2s; }
-	.back-link:hover { color: var(--text); }
-	.product-hero .tech-badge { color: var(--accent); }
+	.back-link { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-bottom: 40px; color: var(--color-text-secondary); font: .7rem 'DM Mono', monospace; transition: color .2s; }
+	.back-link:hover { color: var(--color-text-primary); }
+	.product-hero .tech-badge { color: var(--site-accent); }
 	.product-hero h1 { max-width: 600px; margin: 25px 0 20px; font-size: clamp(3.6rem, 8vw, 7.8rem); line-height: .88; letter-spacing: -.055em; }
-	.product-hero .tagline { margin: 0; color: var(--text); font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -.04em; }
-	.body-copy { max-width: 420px; margin: 19px 0 32px; color: var(--muted); font-size: 1rem; line-height: 1.7; }
-	.medicine { --accent: var(--react); } .dish { --accent: var(--flutter); }
-	.button { display: inline-flex; gap: 14px; align-items: center; padding: 13px 17px; border: 1px solid var(--accent); border-radius: 10px; color: #07131a; background: var(--accent); font-size: .78rem; font-weight: 800; }
+	.product-hero .tagline { margin: 0; color: var(--color-text-primary); font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -.04em; }
+	.body-copy { max-width: 420px; margin: 19px 0 32px; color: var(--color-text-secondary); font-size: 1rem; line-height: 1.7; }
+	.button { display: inline-flex; gap: 14px; align-items: center; padding: 13px 17px; border: 1px solid transparent; border-radius: 10px; color: var(--color-action-primary-text); background: var(--color-action-primary-bg); font-size: .78rem; font-weight: 800; }
+	.button:hover { background: var(--color-action-primary-bg-hover); }
 	.button span { font-size: 1rem; } .button.disabled { cursor: default; opacity: .85; }
 	.hero-art { min-height: 450px; animation: rise .8s .12s both ease-out; }
 	.hero-art .phone { width: 210px; height: 385px; } .hero-art .phone-scene { min-height: 450px; } .hero-art .screen-title { font-size: 19px; }
 	.hero-preview { display: block; width: auto; height: 385px; max-width: 100%; object-fit: contain; transform: none; transition: transform .5s cubic-bezier(.2,.75,.25,1); } .hero-art:hover .hero-preview { transform: translateY(-4px); }
 	.screens-section { padding: 45px 0 130px; }
-	.screens-hint { color: var(--muted); font-size: .875rem; line-height: 1.6; }
+	.screens-hint { color: var(--color-text-secondary); font-size: .875rem; line-height: 1.6; }
 	.section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 40px; } .section-heading h2, .features-section h2 { margin: 15px 0 0; font-size: clamp(2.4rem, 5vw, 4.8rem); line-height: .95; letter-spacing: -.055em; }
-	.screens-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .screen-tile { display: grid; min-width: 0; min-height: 360px; overflow: hidden; place-items: center; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+	.screens-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .screen-tile { display: grid; min-width: 0; min-height: 360px; overflow: hidden; place-items: center; border: 1px solid var(--color-border-default); border-radius: 20px; background: var(--color-bg-card); }
 	.screen-preview { display: block; width: auto; height: 320px; max-width: 100%; object-fit: contain; transform: none; transition: transform .5s cubic-bezier(.2,.75,.25,1); } .screen-tile:hover .screen-preview { transform: translateY(-4px); }
-	.features-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 30px; padding: 120px 0; border-top: 1px solid var(--border); } .features-section h2 { margin-top: 18px; } .features-section h2 em { color: var(--muted); font-style: normal; }
-	.feature-list article { display: grid; grid-template-columns: 45px 1fr; gap: 12px; padding: 24px 0; border-bottom: 1px solid var(--border); } .feature-list article > span { color: var(--accent); font: .7rem 'DM Mono', monospace; } .feature-list h3 { margin: 0 0 6px; font-size: 1rem; letter-spacing: -.03em; } .feature-list p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.6; }
-	.next-app { padding: 35px 0 95px; } .next-app > a { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; padding: 26px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); } .next-app strong, .next-app small { display: block; } .next-app strong { font-size: clamp(1.7rem, 3vw, 3rem); letter-spacing: -.07em; } .next-app small { margin-top: 6px; color: var(--muted); font: .7rem 'DM Mono', monospace; } .next-app b { color: var(--accent); font-size: 1.7rem; transition: transform .25s; } .next-app a:hover b { transform: translateX(6px); }
+	.features-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 30px; padding: 120px 0; border-top: 1px solid var(--color-border-default); } .features-section h2 { margin-top: 18px; } .features-section h2 em { color: var(--color-text-secondary); font-style: normal; }
+	.feature-list article { display: grid; grid-template-columns: 45px 1fr; gap: 12px; padding: 24px 0; border-bottom: 1px solid var(--color-border-default); } .feature-list article > span { color: var(--site-accent); font: .7rem 'DM Mono', monospace; } .feature-list h3 { margin: 0 0 6px; font-size: 1rem; letter-spacing: -.03em; } .feature-list p { margin: 0; color: var(--color-text-secondary); font-size: .9375rem; line-height: 1.6; }
+	.next-app { padding: 35px 0 95px; } .next-app > a { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; padding: 26px 0; border-top: 1px solid var(--color-border-default); border-bottom: 1px solid var(--color-border-default); } .next-app strong, .next-app small { display: block; } .next-app strong { font-size: clamp(1.7rem, 3vw, 3rem); letter-spacing: -.07em; } .next-app small { margin-top: 6px; color: var(--color-text-secondary); font: .7rem 'DM Mono', monospace; } .next-app b { color: var(--site-accent); font-size: 1.7rem; transition: transform .25s; } .next-app a:hover b { transform: translateX(6px); }
 	@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 	@media (max-width: 700px) { .product-hero, .screens-section, .features-section, .next-app { width: min(calc(100% - 32px), 1000px); } .product-hero { display: block; min-height: 0; padding: 55px 0 80px; } .back-link { margin-bottom: 50px; } .product-hero h1 { font-size: clamp(3.6rem, 18vw, 6rem); } .hero-art { min-height: 360px; margin-top: 35px; } .hero-art .phone-scene { min-height: 360px; } .hero-art .phone, .hero-preview { height: 320px; } .hero-art .phone { width: 175px; } .screens-section { padding-bottom: 95px; } .section-heading { display: block; } .screens-row { grid-template-columns: 1fr; gap: 16px; } .screen-tile { min-width: 0; } .features-section { display: block; padding: 85px 0; } .features-section h2 { margin: 18px 0 35px; } .next-app { padding-bottom: 60px; } }
 </style>

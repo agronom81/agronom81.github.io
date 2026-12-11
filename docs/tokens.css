@@ -1,0 +1,256 @@
+/*
+ * Utility Tracker — color tokens
+ *
+ * Theme selectors:
+ *   Light (default): <html data-theme="light">
+ *   Dark:            <html data-theme="dark">
+ *   Tailwind class:  <html class="dark">
+ *
+ * Components should use semantic tokens (for example --color-bg-card or
+ * --color-text-primary), not raw palette values. This keeps both themes
+ * consistent and makes future palette changes safe.
+ */
+
+/* ================================================================
+ * Primitive palette
+ * Raw colors only; these describe the palette, not a UI role.
+ * ================================================================ */
+:root {
+  /* Warm yellow: primary accent for actions, selected states and highlights. */
+  --palette-amber-50: #fff8e6;
+  --palette-amber-100: #ffefbd;
+  --palette-amber-200: #ffe39a;
+  --palette-amber-300: #ffd572;
+  --palette-amber-400: #ffca5c;
+  --palette-amber-500: #f5bc45;
+  --palette-amber-600: #d99b27;
+  --palette-amber-700: #ad761d;
+
+  /* Warm neutral scale: text, surfaces, borders and the presentation backdrop. */
+  --palette-neutral-0: #ffffff;
+  --palette-neutral-50: #fffdf8;
+  --palette-neutral-100: #f8f6ef;
+  --palette-neutral-200: #eeeae0;
+  --palette-neutral-300: #ded9cd;
+  --palette-neutral-400: #b8b3a8;
+  --palette-neutral-500: #807b72;
+  --palette-neutral-600: #615d56;
+  --palette-neutral-700: #45423d;
+  --palette-neutral-800: #302e2a;
+  --palette-neutral-900: #211f1c;
+  --palette-neutral-950: #171613;
+
+  /* Status palette: feedback, validation and payment states. */
+  --palette-green-500: #4d9a6a;
+  --palette-green-700: #2e7049;
+  --palette-red-500: #d95b50;
+  --palette-red-700: #a83d36;
+  --palette-blue-500: #5c8fc7;
+  --palette-blue-700: #386596;
+}
+
+/* ================================================================
+ * Light theme — default
+ * ================================================================ */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Brand: accent used for primary actions and selected controls. */
+  --color-brand: var(--palette-amber-500);
+  --color-brand-hover: var(--palette-amber-600);
+  --color-brand-active: var(--palette-amber-700);
+  --color-brand-soft: var(--palette-amber-100);
+  --color-brand-subtle: var(--palette-amber-50);
+  --color-on-brand: var(--palette-neutral-950);
+
+  /* App background: canvas behind pages and bottom navigation. */
+  --color-bg-app: var(--palette-neutral-100);
+  --color-bg-app-gradient: linear-gradient(135deg, #f7e6b4 0%, #deded5 52%, #eee2bf 100%);
+
+  /* Surfaces: hierarchy from the page to nested cards and controls. */
+  --color-bg-page: var(--palette-neutral-50); /* main screen */
+  --color-bg-card: var(--palette-neutral-0); /* address, service and form cards */
+  --color-bg-card-muted: var(--palette-neutral-100); /* secondary/inactive cards */
+  --color-bg-card-emphasis: var(--palette-neutral-900); /* totals and dark CTA cards */
+  --color-bg-input: var(--palette-neutral-0); /* editable fields */
+  --color-bg-input-filled: var(--palette-neutral-100); /* filled/read-only fields */
+  --color-bg-nav: var(--palette-neutral-0); /* bottom navigation */
+  --color-bg-scrim: rgba(23, 22, 19, 0.62); /* modal backdrop */
+
+  /* Text: use by hierarchy, never by visual color guessing. */
+  --color-text-primary: var(--palette-neutral-950); /* headings and values */
+  --color-text-secondary: var(--palette-neutral-600); /* descriptions and labels */
+  --color-text-tertiary: var(--palette-neutral-500); /* metadata and helper text */
+  --color-text-disabled: var(--palette-neutral-400); /* unavailable controls */
+  --color-text-on-emphasis: var(--palette-neutral-0); /* text on dark cards */
+  --color-text-on-brand: var(--color-on-brand); /* text on amber buttons */
+  --color-text-placeholder: var(--palette-neutral-400); /* empty inputs */
+
+  /* Borders and focus: subtle normally, stronger for active/focus states. */
+  --color-border-default: var(--palette-neutral-200); /* card/input border */
+  --color-border-subtle: rgba(33, 31, 28, 0.08); /* quiet separators */
+  --color-border-strong: var(--palette-neutral-300); /* high-contrast outline */
+  --color-border-focus: var(--color-brand); /* active field outline */
+  --color-focus-ring: rgba(245, 188, 69, 0.32); /* accessible focus halo */
+
+  /* Icons and decorative marks. */
+  --color-icon-primary: var(--palette-neutral-800);
+  --color-icon-secondary: var(--palette-neutral-600);
+  --color-icon-muted: var(--palette-neutral-400);
+  --color-icon-on-emphasis: var(--palette-neutral-0);
+  --color-icon-accent: var(--color-brand-active);
+
+  /* Primary action: save, add, continue and pay buttons. */
+  --color-action-primary-bg: var(--color-brand);
+  --color-action-primary-bg-hover: var(--color-brand-hover);
+  --color-action-primary-bg-active: var(--color-brand-active);
+  --color-action-primary-text: var(--color-text-on-brand);
+  --color-action-primary-disabled-bg: var(--color-brand-soft);
+  --color-action-primary-disabled-text: var(--palette-neutral-500);
+
+  /* Dark action: action placed on a warm/bright surface. */
+  --color-action-contrast-bg: var(--palette-neutral-900);
+  --color-action-contrast-bg-hover: var(--palette-neutral-800);
+  --color-action-contrast-text: var(--palette-neutral-0);
+
+  /* Secondary, ghost and destructive actions. */
+  --color-action-secondary-bg: var(--color-bg-card);
+  --color-action-secondary-text: var(--color-text-primary);
+  --color-action-secondary-border: var(--color-border-default);
+  --color-action-ghost-bg-hover: var(--color-brand-subtle);
+  --color-action-ghost-text: var(--color-text-secondary);
+  --color-action-danger-bg: #fff0ed;
+  --color-action-danger-text: var(--palette-red-700);
+  --color-action-danger-border: #f2c2bc;
+
+  /* Selected controls: tabs, service choice, radio and checkbox states. */
+  --color-selection-bg: var(--color-brand-subtle);
+  --color-selection-border: var(--color-brand);
+  --color-selection-text: var(--color-text-primary);
+  --color-selection-indicator: var(--color-brand-active);
+  --color-control-unselected-bg: var(--color-bg-card);
+  --color-control-unselected-border: var(--color-border-default);
+
+  /* Semantic feedback: success, warning, error and information. */
+  --color-status-success: var(--palette-green-500);
+  --color-status-success-bg: #e9f5ec;
+  --color-status-warning: var(--palette-amber-700);
+  --color-status-warning-bg: var(--palette-amber-50);
+  --color-status-error: var(--palette-red-500);
+  --color-status-error-bg: #fff0ed;
+  --color-status-info: var(--palette-blue-500);
+  --color-status-info-bg: #edf4fc;
+
+  /* Expense-specific colors: payment state and utility category accents. */
+  --color-payment-paid: var(--palette-green-500);
+  --color-payment-paid-bg: #e9f5ec;
+  --color-payment-unpaid: var(--palette-red-500);
+  --color-payment-unpaid-bg: #fff0ed;
+  --color-utility-electricity: #e9b52e;
+  --color-utility-water: #5c9ed0;
+  --color-utility-trash: #8c7b68;
+  --color-utility-wifi: #9a7bd1;
+}
+
+/* ================================================================
+ * Dark theme
+ * ================================================================ */
+:root[data-theme='dark'],
+.dark {
+  color-scheme: dark;
+
+  /* Brand: brighter amber maintains contrast on dark surfaces. */
+  --color-brand: var(--palette-amber-400);
+  --color-brand-hover: var(--palette-amber-300);
+  --color-brand-active: var(--palette-amber-200);
+  --color-brand-soft: #4e3c1d;
+  --color-brand-subtle: #302819;
+  --color-on-brand: var(--palette-neutral-950);
+
+  /* Surfaces: layered charcoal instead of pure black everywhere. */
+  --color-bg-app: #24241f; /* page canvas */
+  --color-bg-app-gradient: linear-gradient(135deg, #4a4026 0%, #252620 52%, #4b4128 100%);
+  --color-bg-page: #171815; /* main screen */
+  --color-bg-card: #22231f; /* address, service and form cards */
+  --color-bg-card-muted: #2b2b26; /* secondary/inactive cards */
+  --color-bg-card-emphasis: #0f100e; /* totals and strongest contrast cards */
+  --color-bg-input: #252620; /* editable fields */
+  --color-bg-input-filled: #1d1e1a; /* filled/read-only fields */
+  --color-bg-nav: #1d1e1a; /* bottom navigation */
+  --color-bg-scrim: rgba(0, 0, 0, 0.72); /* modal backdrop */
+
+  /* Text: off-white first, muted warm grays for supporting information. */
+  --color-text-primary: #f7f4eb; /* headings and values */
+  --color-text-secondary: #c2bdb0; /* descriptions and labels */
+  --color-text-tertiary: #938e82; /* metadata and helper text */
+  --color-text-disabled: #625f57; /* unavailable controls */
+  --color-text-on-emphasis: #f7f4eb; /* text on darkest cards */
+  --color-text-on-brand: var(--color-on-brand); /* text on amber buttons */
+  --color-text-placeholder: #716d63; /* empty inputs */
+
+  /* Borders and focus: white overlays are clearer than dark borders. */
+  --color-border-default: rgba(255, 255, 255, 0.12); /* card/input border */
+  --color-border-subtle: rgba(255, 255, 255, 0.07); /* quiet separators */
+  --color-border-strong: rgba(255, 255, 255, 0.24); /* high-contrast outline */
+  --color-border-focus: var(--color-brand); /* active field outline */
+  --color-focus-ring: rgba(255, 202, 92, 0.34); /* accessible focus halo */
+
+  /* Icons and decorative marks. */
+  --color-icon-primary: #f7f4eb;
+  --color-icon-secondary: #c2bdb0;
+  --color-icon-muted: #716d63;
+  --color-icon-on-emphasis: #f7f4eb;
+  --color-icon-accent: var(--color-brand);
+
+  /* Primary action: amber remains the visual anchor in dark mode. */
+  --color-action-primary-bg: var(--color-brand);
+  --color-action-primary-bg-hover: var(--color-brand-hover);
+  --color-action-primary-bg-active: var(--color-brand-active);
+  --color-action-primary-text: var(--color-text-on-brand);
+  --color-action-primary-disabled-bg: var(--color-brand-soft);
+  --color-action-primary-disabled-text: var(--color-text-tertiary);
+
+  /* Dark contrast action: useful on amber or elevated surfaces. */
+  --color-action-contrast-bg: #0f100e;
+  --color-action-contrast-bg-hover: #292a25;
+  --color-action-contrast-text: #f7f4eb;
+
+  /* Secondary, ghost and destructive actions. */
+  --color-action-secondary-bg: var(--color-bg-card);
+  --color-action-secondary-text: var(--color-text-primary);
+  --color-action-secondary-border: var(--color-border-default);
+  --color-action-ghost-bg-hover: var(--color-brand-subtle);
+  --color-action-ghost-text: var(--color-text-secondary);
+  --color-action-danger-bg: #3b211f;
+  --color-action-danger-text: #ff9b8f;
+  --color-action-danger-border: #70413a;
+
+  /* Selected controls: warm outline/fill against dark cards. */
+  --color-selection-bg: var(--color-brand-subtle);
+  --color-selection-border: var(--color-brand);
+  --color-selection-text: var(--color-text-primary);
+  --color-selection-indicator: var(--color-brand);
+  --color-control-unselected-bg: var(--color-bg-card);
+  --color-control-unselected-border: var(--color-border-default);
+
+  /* Semantic feedback: dark containers with bright indicators. */
+  --color-status-success: #79c58e;
+  --color-status-success-bg: #193322;
+  --color-status-warning: #f5c75c;
+  --color-status-warning-bg: #3b3019;
+  --color-status-error: #ff897d;
+  --color-status-error-bg: #3b211f;
+  --color-status-info: #8db9eb;
+  --color-status-info-bg: #1d3045;
+
+  /* Expense-specific colors: readable category accents on dark cards. */
+  --color-payment-paid: #79c58e;
+  --color-payment-paid-bg: #193322;
+  --color-payment-unpaid: #ff897d;
+  --color-payment-unpaid-bg: #3b211f;
+  --color-utility-electricity: #f5c75c;
+  --color-utility-water: #83bce6;
+  --color-utility-trash: #c4a88b;
+  --color-utility-wifi: #b49ae8;
+}

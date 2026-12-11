@@ -6,10 +6,10 @@
 		const text = document.createElement('span');
 		text.className = 'cursor-lens-text';
 		text.append(...heading.childNodes);
-		const inverted = text.cloneNode(true) as HTMLSpanElement;
-		inverted.className = 'cursor-lens-inverted';
-		inverted.setAttribute('aria-hidden', 'true');
-		heading.append(text, inverted);
+		const highlight = text.cloneNode(true) as HTMLSpanElement;
+		highlight.className = 'cursor-lens-highlight';
+		highlight.setAttribute('aria-hidden', 'true');
+		heading.append(text, highlight);
 
 		let position: { x: number; y: number } | null = null;
 		let target = { x: 0, y: 0 };
@@ -76,9 +76,9 @@
 <style is:global>
 	[data-cursor-lens] { position: relative; }
 	.cursor-lens-text { display: block; }
-	.cursor-lens-inverted { position: absolute; inset: 0; filter: invert(1); clip-path: circle(60px at var(--lens-x, -120px) var(--lens-y, -120px)); visibility: hidden; pointer-events: none; user-select: none; }
-	[data-cursor-lens]::after { content: ''; position: absolute; left: var(--lens-x); top: var(--lens-y); width: 120px; height: 120px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; transform: translate(-50%, -50%); visibility: hidden; pointer-events: none; }
+	.cursor-lens-highlight { position: absolute; inset: 0; color: var(--site-accent); clip-path: circle(60px at var(--lens-x, -120px) var(--lens-y, -120px)); visibility: hidden; pointer-events: none; user-select: none; }
+	[data-cursor-lens]::after { content: ''; position: absolute; left: var(--lens-x); top: var(--lens-y); width: 120px; height: 120px; border: 1px solid var(--color-border-strong); border-radius: 50%; transform: translate(-50%, -50%); visibility: hidden; pointer-events: none; }
 	@media (hover: hover) and (pointer: fine) {
-		[data-lens-active] > .cursor-lens-inverted, [data-cursor-lens][data-lens-active]::after { visibility: visible; }
+		[data-lens-active] > .cursor-lens-highlight, [data-cursor-lens][data-lens-active]::after { visibility: visible; }
 	}
 </style>
