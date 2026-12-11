@@ -1,5 +1,6 @@
 ---
 import CursorLens from '../components/CursorLens.astro';
+import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import '../../docs/tokens.css';
 
 interface Props {
@@ -49,10 +50,10 @@ const year = new Date().getFullYear();
 				preference.addEventListener('change', applyTheme);
 
 				document.addEventListener('DOMContentLoaded', () => {
-					const select = document.getElementById('color-theme');
-					select.value = mode;
-					select.addEventListener('change', () => {
-						mode = select.value;
+					const switcher = document.getElementById('color-theme');
+					switcher.querySelector(`input[value="${mode}"]`).checked = true;
+					switcher.addEventListener('change', (event) => {
+						mode = event.target.value;
 						applyTheme();
 
 						try {
@@ -62,7 +63,7 @@ const year = new Date().getFullYear();
 							// Keep the selection for this page.
 						}
 					});
-					select.hidden = false;
+					switcher.hidden = false;
 				});
 			})();
 		</script>
@@ -79,11 +80,7 @@ const year = new Date().getFullYear();
 					<a href="/#apps">Apps</a>
 					<a href="/#support">Support</a>
 				</nav>
-				<select id="color-theme" aria-label="Color theme" hidden>
-					<option value="system">System</option>
-					<option value="light">Light</option>
-					<option value="dark">Dark</option>
-				</select>
+				<ThemeSwitcher />
 			</div>
 		</header>
 		<main id="main-content" tabindex="-1"><slot /></main>
@@ -146,8 +143,6 @@ const year = new Date().getFullYear();
 		box-shadow: 0 0 22px rgba(97, 218, 251, .14);
 	}
 	.header-actions { display: flex; align-items: center; gap: 20px; }
-	#color-theme { min-height: 44px; padding: 0 8px; border: 1px solid var(--color-border-strong); border-radius: 9px; background: var(--color-bg-input); color: var(--color-text-primary); font: inherit; font-size: .78rem; cursor: pointer; }
-	#color-theme:hover { border-color: var(--site-accent); }
 	nav { display: flex; gap: 28px; color: var(--color-text-secondary); font-size: .78rem; }
 	nav a, .footer-links a { transition: color .2s ease; }
 	nav a:hover, .footer-links a:hover { color: var(--color-text-primary); }
@@ -164,11 +159,18 @@ const year = new Date().getFullYear();
 		}
 	}
 	@media (max-width: 620px) { .site-header, .site-footer { width: min(calc(100% - 32px), var(--max-width)); } .site-header { height: 72px; } .header-actions { gap: 8px; } nav { gap: 4px; } nav a { padding-inline: 4px; } .site-footer { display: block; padding-top: 48px; } .footer-links { flex-wrap: wrap; margin-top: 22px; gap: 12px 18px; } }
-	@media (max-width: 360px) {
-		.site-header .brand { gap: 6px; font-size: .75rem; white-space: nowrap; }
-		.header-actions { gap: 6px; }
-		nav a { padding-inline: 2px; }
-		#color-theme { padding-inline: 6px; }
+	@media (max-width: 400px) {
+		.site-header {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			grid-template-areas: "brand theme" "navigation navigation";
+			height: auto;
+			padding-top: 10px;
+		}
+		.site-header .brand { grid-area: brand; width: fit-content; }
+		.header-actions { display: contents; }
+		.site-header nav { grid-area: navigation; gap: 14px; }
+		#color-theme { grid-area: theme; }
 	}
 	@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 	:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 4px; }
