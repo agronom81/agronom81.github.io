@@ -2,14 +2,26 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppShowcase from '../components/AppShowcase.astro';
 
-const heroLines = ['Small ideas.', 'Useful apps.'];
+const websiteSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	name: 'Petrenko Dev',
+	url: new URL('/', Astro.site).href,
+};
 ---
 
-<BaseLayout title="Petrenko Dev Apps" description="Independent mobile apps built with care, simplicity and attention to detail.">
+<BaseLayout
+	title="Petrenko Dev — Independent Apps for Everyday Life"
+	description="Independent mobile apps built with care, simplicity and attention to detail."
+	socialImage="/images/social/petrenko-dev.jpg"
+	socialImageAlt="Petrenko Dev's Dish Log and Medicine Reminder shown on Android phones"
+>
+	<script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
 	<section class="home-hero">
 		<div class="hero-kicker"><span class="status-dot"></span> Independent developer</div>
 		<h1 data-cursor-lens>
-			<span class="hero-title-text">{heroLines.map((line) => <span class="hero-title-line">{line}</span>)}</span>
+			<span class="hero-title-line">Small ideas.</span>{' '}
+			<span class="hero-title-line">Useful apps.</span>
 		</h1>
 		<div class="hero-bottom"><p>Hi, I'm Pavlo — a web developer who also builds mobile applications. I create simple and useful tools designed to solve everyday problems.</p><a class="scroll-cue" href="#apps"><span>Explore the apps</span><b>↓</b></a></div>
 	</section>
@@ -25,7 +37,7 @@ const heroLines = ['Small ideas.', 'Useful apps.'];
 	.status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--color-status-success); box-shadow: 0 0 12px var(--color-status-success); }
 	.home-hero h1 { position: relative; max-width: 950px; margin: 24px 0 90px; font-size: clamp(4.2rem, 11vw, 10.5rem); line-height: .84; letter-spacing: -.065em; animation: rise .7s .1s both ease-out; }
 	.hero-title-line { display: block; }
-	.hero-title-line:last-child { color: var(--color-text-secondary); }
+	.hero-title-line:last-child { color: var(--color-text-secondary); -webkit-text-fill-color: currentColor; }
 	.hero-bottom { display: flex; align-items: end; justify-content: space-between; gap: 30px; animation: rise .7s .24s both ease-out; }
 	.hero-bottom p { max-width: 370px; margin: 0; color: var(--color-text-secondary); font-size: 1rem; line-height: 1.7; }
 	.scroll-cue { min-height: 44px; display: flex; align-items: center; gap: 28px; color: var(--color-text-primary); font: .7rem 'DM Mono', monospace; } .scroll-cue b { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--color-border-default); border-radius: 50%; color: var(--site-accent); font-size: 1rem; transition: transform .25s; } .scroll-cue:hover b { transform: translateY(4px); }

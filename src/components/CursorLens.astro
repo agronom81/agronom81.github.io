@@ -3,14 +3,6 @@
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 	for (const heading of document.querySelectorAll<HTMLElement>('[data-cursor-lens]')) {
-		const text = document.createElement('span');
-		text.className = 'cursor-lens-text';
-		text.append(...heading.childNodes);
-		const highlight = text.cloneNode(true) as HTMLSpanElement;
-		highlight.className = 'cursor-lens-highlight';
-		highlight.setAttribute('aria-hidden', 'true');
-		heading.append(text, highlight);
-
 		let position: { x: number; y: number } | null = null;
 		let target = { x: 0, y: 0 };
 		let frame = 0;
@@ -75,10 +67,16 @@
 
 <style is:global>
 	[data-cursor-lens] { position: relative; }
-	.cursor-lens-text { display: block; }
-	.cursor-lens-highlight { position: absolute; inset: 0; color: var(--site-accent); clip-path: circle(60px at var(--lens-x, -120px) var(--lens-y, -120px)); visibility: hidden; pointer-events: none; user-select: none; }
+	[data-cursor-lens] em { -webkit-text-fill-color: currentColor; }
 	[data-cursor-lens]::after { content: ''; position: absolute; left: var(--lens-x); top: var(--lens-y); width: 120px; height: 120px; border: 1px solid var(--color-border-strong); border-radius: 50%; transform: translate(-50%, -50%); visibility: hidden; pointer-events: none; }
 	@media (hover: hover) and (pointer: fine) {
-		[data-lens-active] > .cursor-lens-highlight, [data-cursor-lens][data-lens-active]::after { visibility: visible; }
+		[data-cursor-lens][data-lens-active]::after { visibility: visible; }
+		@supports (background-clip: text) {
+			[data-cursor-lens][data-lens-active] {
+				background-image: radial-gradient(circle at var(--lens-x) var(--lens-y), var(--site-accent) 60px, currentColor 60px);
+				background-clip: text;
+				-webkit-text-fill-color: transparent;
+			}
+		}
 	}
 </style>

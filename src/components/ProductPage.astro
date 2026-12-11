@@ -14,6 +14,16 @@ const body = isMedicine ? 'A simple mobile app designed to help you keep track o
 const storeUrl = isMedicine
 	? 'https://play.google.com/store/apps/details?id=com.petrenkodev.medicinereminder'
 	: 'https://play.google.com/store/apps/details?id=com.petrenkodev.dishlog';
+const appSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'MobileApplication',
+	name: title,
+	description: body,
+	url: new URL(Astro.url.pathname, Astro.site).href,
+	operatingSystem: 'Android',
+	applicationCategory: isMedicine ? 'HealthApplication' : 'LifestyleApplication',
+	installUrl: storeUrl,
+};
 const features = isMedicine ? [
 	['Simple reminders', 'Stay on schedule with clear medication reminders.'],
 	['Medication overview', 'Keep your medications and schedules organized.'],
@@ -24,6 +34,8 @@ const features = isMedicine ? [
 	['Tags & organization', 'Organize dishes so they are easy to find.'],
 ];
 ---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(appSchema)} />
 
 <section class="product-hero">
 	<div class="product-hero-copy"><a class="back-link" href="/">← Back to all apps</a><span class="tech-badge">Built with {isMedicine ? 'React Native' : 'Flutter'}</span><h1 data-cursor-lens>{title}</h1><p class="tagline">{description}</p><p class="body-copy">{body}</p><a class="button" href={storeUrl} target="_blank" rel="noopener noreferrer">Get it on Google Play <span aria-hidden="true">↗</span></a></div>
