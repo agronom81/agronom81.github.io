@@ -139,6 +139,12 @@ const year = new Date().getFullYear();
 	.site-header { position: relative; z-index: 2; height: 88px; border-bottom: 1px solid var(--color-border-default); }
 	.brand { display: inline-flex; align-items: center; gap: 10px; font-size: .86rem; font-weight: 700; letter-spacing: -.02em; }
 	.brand-mark { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid var(--color-brand); border-radius: 9px; background: var(--color-brand-subtle); color: var(--site-accent); font-family: 'DM Mono', monospace; font-size: .66rem; letter-spacing: -.1em; }
+	.site-header .brand-mark {
+		border-color: rgba(97, 218, 251, .55);
+		background: transparent;
+		color: #61dafb;
+		box-shadow: 0 0 22px rgba(97, 218, 251, .14);
+	}
 	.header-actions { display: flex; align-items: center; gap: 20px; }
 	#color-theme { min-height: 44px; padding: 0 8px; border: 1px solid var(--color-border-strong); border-radius: 9px; background: var(--color-bg-input); color: var(--color-text-primary); font: inherit; font-size: .78rem; cursor: pointer; }
 	#color-theme:hover { border-color: var(--site-accent); }
@@ -160,7 +166,6 @@ const year = new Date().getFullYear();
 	@media (max-width: 620px) { .site-header, .site-footer { width: min(calc(100% - 32px), var(--max-width)); } .site-header { height: 72px; } .header-actions { gap: 8px; } nav { gap: 4px; } nav a { padding-inline: 4px; } .site-footer { display: block; padding-top: 48px; } .footer-links { flex-wrap: wrap; margin-top: 22px; gap: 12px 18px; } }
 	@media (max-width: 360px) {
 		.site-header .brand { gap: 6px; font-size: .75rem; white-space: nowrap; }
-		.site-header .brand-mark { width: 24px; height: 24px; }
 		.header-actions { gap: 6px; }
 		nav a { padding-inline: 2px; }
 		#color-theme { padding-inline: 6px; }
