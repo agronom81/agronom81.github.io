@@ -32,6 +32,9 @@ const year = new Date().getFullYear();
 			(() => {
 				const storageKey = 'color-theme';
 				const preference = window.matchMedia('(prefers-color-scheme: dark)');
+				const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+				const root = document.documentElement;
+				const supportsViewTransition = typeof document.startViewTransition === 'function';
 				let mode = 'system';
 
 				try {
@@ -41,20 +44,29 @@ const year = new Date().getFullYear();
 					// The theme still works when browser storage is unavailable.
 				}
 
+				const getTheme = () => mode === 'system' ? (preference.matches ? 'dark' : 'light') : mode;
 				const applyTheme = () => {
-					const systemTheme = preference.matches ? 'dark' : 'light';
-					document.documentElement.dataset.theme = mode === 'system' ? systemTheme : mode;
+					root.dataset.theme = getTheme();
+				};
+				const changeTheme = () => {
+					if (root.dataset.theme === getTheme()) return;
+					if (supportsViewTransition && motion.matches) {
+						document.startViewTransition(applyTheme);
+					} else {
+						applyTheme();
+					}
 				};
 
 				applyTheme();
-				preference.addEventListener('change', applyTheme);
+				root.classList.toggle('theme-transition-fallback', !supportsViewTransition);
+				preference.addEventListener('change', changeTheme);
 
 				document.addEventListener('DOMContentLoaded', () => {
 					const switcher = document.getElementById('color-theme');
 					switcher.querySelector(`input[value="${mode}"]`).checked = true;
 					switcher.addEventListener('change', (event) => {
 						mode = event.target.value;
-						applyTheme();
+						changeTheme();
 
 						try {
 							if (mode === 'system') localStorage.removeItem(storageKey);
@@ -150,7 +162,14 @@ const year = new Date().getFullYear();
 	.site-footer { align-items: flex-end; padding: 70px 0 38px; border-top: 1px solid var(--color-border-default); color: var(--color-text-secondary); font-size: .76rem; }
 	.site-footer p { margin: 14px 0 0; }
 	.footer-links { display: flex; align-items: center; gap: 22px; }
+	::view-transition { pointer-events: none; }
+	::view-transition-group(root) { animation-duration: 260ms; animation-timing-function: ease-in-out; }
+	::view-transition-old(theme-switcher) { display: none; }
+	::view-transition-group(theme-switcher),
+	::view-transition-new(theme-switcher) { animation: none; }
+
 	@media (prefers-reduced-motion: no-preference) {
+		.theme-transition-fallback body { transition: background-color 260ms ease-in-out, color 260ms ease-in-out; }
 		[data-reveal="pending"]:not(:focus-within) { opacity: 0; }
 		[data-reveal="visible"] { animation: scroll-reveal .6s ease-out; }
 		[data-reveal="visible"]:focus-within { animation-duration: .01ms; }
