@@ -31,8 +31,11 @@ const options = [
 	))}
 
 	<span class="theme-wheel" aria-hidden="true">
-		<svg class="theme-icon wheel-light" viewBox="0 0 24 24"><use href="#theme-icon-light" /></svg>
-		<svg class="theme-icon wheel-dark" viewBox="0 0 24 24"><use href="#theme-icon-dark" /></svg>
+		{options.map(({ value }) => (
+			<svg class:list={['theme-icon', `wheel-${value}`]} viewBox="0 0 24 24">
+				<use href={`#theme-icon-${value}`} />
+			</svg>
+		))}
 	</span>
 </fieldset>
 
@@ -78,7 +81,7 @@ const options = [
 
 	.theme-option:hover { color: var(--color-text-primary); }
 	.theme-option:has(input:focus-visible) { outline: 2px solid var(--site-accent); }
-	.theme-option:has(input:checked) .theme-icon { opacity: 0; }
+	.theme-option input:checked + .theme-icon { opacity: 0; }
 	.theme-option input {
 		position: absolute;
 		inset: 0;
@@ -116,8 +119,10 @@ const options = [
 		transform: translateX(calc(var(--position) * var(--option-size))) rotate(calc(var(--position) * 1turn));
 	}
 
-	.wheel-dark, :global([data-theme="dark"]) .wheel-light { display: none; }
-	:global([data-theme="dark"]) .wheel-dark { display: block; }
+	.theme-wheel .theme-icon { display: none; }
+	.theme-switcher:has(input[value="system"]:checked) .wheel-system,
+	.theme-switcher:has(input[value="light"]:checked) .wheel-light,
+	.theme-switcher:has(input[value="dark"]:checked) .wheel-dark { display: block; }
 
 	@media (prefers-reduced-motion: no-preference) {
 		.theme-wheel { transition: transform 340ms cubic-bezier(.25, .75, .3, 1); }
