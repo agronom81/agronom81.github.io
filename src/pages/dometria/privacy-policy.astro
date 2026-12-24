@@ -1,0 +1,178 @@
+---
+import { Content, getHeadings, rawContent } from "../../../docs/dometria-privacy-policy.md";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Dometria Privacy Policy";
+const hasPolicy = rawContent().trim().length > 0;
+const sections = (await getHeadings()).filter(({ depth }) => depth === 2);
+---
+
+<BaseLayout
+	title={title}
+	description="Privacy policy for the Dometria app."
+	socialImage="/images/social/petrenko-dev.jpg"
+	socialImageAlt="Petrenko Dev's Dish Log and Medicine Reminder shown on Android phones"
+>
+	<div class="policy-layout">
+		<article class="privacy-policy">
+			{hasPolicy ? <Content /> : <h1>{title}</h1>}
+		</article>
+		{sections.length > 0 && (
+			<nav class="policy-contents" aria-label="Policy contents">
+				<p>On this page</p>
+				<ul>
+					{sections.map(({ slug, text }) => (
+						<li><a href={`#${slug}`}>{text}</a></li>
+					))}
+				</ul>
+			</nav>
+		)}
+	</div>
+</BaseLayout>
+
+<style>
+	:global(body:has(.policy-layout)) {
+		--color-bg-app: #f4ecde;
+		--color-bg-app-gradient: none;
+		--color-text-primary: #211e19;
+		--color-text-secondary: #61584b;
+		--color-border-default: #d8cdbc;
+		--paper-sheet: #fbf8f1;
+		--paper-pen: #a93628;
+		--paper-link: #2f5475;
+		--paper-shadow: #4d321719;
+		--paper-grain: #52371e12;
+	}
+
+	:global(html[data-theme="dark"] body:has(.policy-layout)) {
+		--color-bg-app: #171512;
+		--color-text-primary: #f4ecde;
+		--color-text-secondary: #cabda9;
+		--color-border-default: #514335;
+		--paper-sheet: #24201b;
+		--paper-pen: #ed9382;
+		--paper-link: #a8c6e3;
+		--paper-shadow: #0005;
+		--paper-grain: #f4ecde12;
+	}
+
+	.policy-layout {
+		display: grid;
+		gap: clamp(24px, 4vw, 52px);
+		width: min(calc(100% - 32px), 74rem);
+		margin-inline: auto;
+		padding-block: clamp(24px, 5vw, 64px);
+	}
+
+	.privacy-policy {
+		--paper-margin: clamp(9px, 2vw, 28px);
+		min-width: 0;
+		padding: clamp(24px, 5vw, 60px) clamp(20px, 6vw, 80px);
+		border: 1px solid var(--color-border-default);
+		background:
+			linear-gradient(to right, transparent var(--paper-margin),
+				color-mix(in srgb, var(--paper-pen) 35%, transparent) var(--paper-margin),
+				color-mix(in srgb, var(--paper-pen) 35%, transparent) calc(var(--paper-margin) + 1px),
+				transparent calc(var(--paper-margin) + 1px)),
+			radial-gradient(ellipse at 30% 45%, var(--paper-grain) 0.45px, transparent 0.9px) 0 0 / 7px 11px,
+			radial-gradient(ellipse at 65% 70%, var(--paper-grain) 0.4px, transparent 0.85px) 2px 3px / 11px 13px,
+			var(--paper-sheet);
+		box-shadow: 2px 4px 0 -1px var(--color-bg-app), 2px 4px 0 var(--color-border-default), 0 12px 28px var(--paper-shadow);
+		line-height: 1.75;
+		overflow-wrap: anywhere;
+	}
+
+	.privacy-policy :global(h1) {
+		max-width: 19ch;
+		margin: 0 0 1.75rem;
+		font-size: clamp(2rem, 5vw, 4rem);
+		font-weight: 800;
+		letter-spacing: -0.055em;
+		line-height: 1.02;
+		text-wrap: balance;
+	}
+
+	.privacy-policy :global(h1)::after {
+		content: "";
+		display: block;
+		width: 3.25rem;
+		margin-top: 1.25rem;
+		border-bottom: 3px solid var(--paper-pen);
+		transform: rotate(-2deg);
+	}
+
+	.privacy-policy :global(h2) {
+		margin: 2.5rem 0 0.75rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--color-border-default);
+		font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+		line-height: 1.25;
+		scroll-margin-top: 1rem;
+	}
+
+	.privacy-policy :global(li + li) {
+		margin-top: 0.3rem;
+	}
+
+	.privacy-policy :global(li)::marker {
+		color: var(--paper-pen);
+	}
+
+	.privacy-policy :global(code) {
+		padding: 0.1em 0.25em;
+		background: var(--color-bg-app);
+		font-size: 0.9em;
+	}
+
+	.privacy-policy :global(a) {
+		color: var(--paper-link);
+		text-decoration: underline;
+		text-underline-offset: 0.16em;
+	}
+
+	.policy-contents {
+		display: none;
+	}
+
+	@media (min-width: 900px) {
+		.policy-layout:has(.policy-contents) {
+			grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem);
+			align-items: start;
+		}
+
+		.policy-contents {
+			position: sticky;
+			top: 1.5rem;
+			display: block;
+			max-height: calc(100vh - 3rem);
+			overflow: auto;
+			padding: 1.15rem 1rem;
+			border-top: 2px solid var(--paper-pen);
+			background: var(--paper-sheet);
+			box-shadow: 0 4px 12px var(--paper-shadow);
+		}
+
+		.policy-contents p {
+			margin: 0 0 0.65rem;
+			color: var(--paper-pen);
+			font-weight: 800;
+		}
+
+		.policy-contents ul {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.policy-contents a {
+			display: block;
+			min-height: 0;
+			padding: 0.3rem 0.15rem;
+			line-height: 1.4;
+		}
+
+		.policy-contents a:hover {
+			text-decoration: underline;
+		}
+	}
+</style>
